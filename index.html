@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="./fontawesome-free-7.2.0-web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body class="">
+    <header>
+      <section class="logo">
+        <a href="#"><img src="./assets/img/logo.png" alt="you.weather" /></a>
+      </section>
+      <section class="search">
+        <div class="box glass">
+          <button class="fa fa-search" id="btn"></button>
+          <input
+            type="text"
+            name="search"
+            id="search"
+            placeholder="search city"
+          />
+        </div>
+      </section>
+      <section class="info">
+        <div class="toggle glass">
+          <span class="fas fa-sun light"></span>
+          <span class="fas fa-moon dark"></span>
+        </div>
+        <div class="time "></div>
+      </section>
+    </header>
+    <div class="loading glass">
+      <div class="loader"></div>
+      <p>Getting weather data...</p>
+    </div>
+    <main class="body"></main>
+    <footer class="foot">
+      <section class="hum glass">
+        <div class="drop">
+          <img src="./assets/img/hum.png" alt="humidity" />
+        </div>
+        <div class="txt"></div>
+      </section>
+      <section class="wind glass">
+        <div class="windspeed">
+          <img src="./assets/img/wind_speed_transparent.png" alt="wind spped" />
+        </div>
+        <div class="txt"></div>
+      </section>
+      <section class="week glass">
+        <h3>5-day forcast</h3>
+        <div class="sevendays"></div>
+      </section>
+    </footer>
+    <script type="module" src="./js/script.js"></script>
+  </body>
+</html>
