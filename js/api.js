@@ -10,7 +10,7 @@ function api() {
   let week = document.querySelector("div.sevendays");
   let date = document.querySelector("div.time");
   let loading = document.querySelector(".loading");
-  console.log(body);
+
   const update = `<span>
           <div class="green"></div>
           updated just now
@@ -23,6 +23,7 @@ function api() {
     btn.disabled = true;
     loading.style.display = "flex";
     let xhr = new XMLHttpRequest();
+    xhr.timeout = 10000; // 10 seconds
     xhr.open(
       "get",
       `https://api.openweathermap.org/data/2.5/forecast?q=${search.value}&appid=${key}&units=metric`,
@@ -31,23 +32,23 @@ function api() {
     xhr.onload = () => {
       loading.style.display = "none";
       btn.disabled = false;
-      let res = JSON.parse(xhr.response);
-      console.log(res);
 
-      let city = res.city.name;
-      let country = res.city.country;
-      let temp = res.list[0].main.temp;
-      let hum = res.list[0].main.humidity;
-      let wind = res.list[0].wind.speed;
-      let weather = res.list[0].weather[0].description;
-
-      let time = res.list[0].dt_txt;
-
-      let dailyWeather = res.list.filter(function (item) {
-        return item.dt_txt.includes("12:00:00");
-      });
-      console.log(dailyWeather);
       if (xhr.status === 200) {
+        let res = JSON.parse(xhr.response);
+        console.log(res);
+
+        let city = res.city.name;
+        let country = res.city.country;
+        let temp = res.list[0].main.temp;
+        let hum = res.list[0].main.humidity;
+        let wind = res.list[0].wind.speed;
+        let weather = res.list[0].weather[0].description;
+
+        let time = res.list[0].dt_txt;
+
+        let dailyWeather = res.list.filter(function (item) {
+          return item.dt_txt.includes("12:00:00");
+        });
         search.value = "";
         body.style.display = "flex";
         foot.style.display = "flex";
@@ -73,7 +74,7 @@ function api() {
           <p class="title">wind</p>
           <p class="speed">
            ${wind}
-            <span>km/h</span>
+            <span>m/s</span>
           </p>
       
    `;
@@ -92,7 +93,8 @@ function api() {
     `;
         });
       } else {
-        alert("city not found ! try again please");
+        let error = JSON.parse(xhr.response);
+        alert(error.message || "Something went wrong!");
       }
     };
     xhr.onerror = function () {
@@ -100,6 +102,12 @@ function api() {
       btn.disabled = false;
 
       alert("Connection error! Please try again.");
+    };
+    xhr.ontimeout = function () {
+      loading.style.display = "none";
+      btn.disabled = false;
+
+      alert("Request timed out! Please try again.");
     };
     xhr.send();
   });

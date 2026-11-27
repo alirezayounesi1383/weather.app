@@ -1,2 +1,0 @@
-fdae8c0ead838c43bc2099f6e232a3f3
-https://api.openweathermap.org/data/2.5/weather?q=Tehran&appid=fdae8c0ead838c43bc2099f6e232a3f3&units=metric
