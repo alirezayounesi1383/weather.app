@@ -1,3 +1,4 @@
+@import url(./responsive.css);
 * {
   padding: 0;
   margin: 0;
@@ -7,6 +8,7 @@ main,
 footer {
   display: none;
 }
+
 .glass {
   border: 1px solid rgba(255, 255, 255, 0.35);
   background: rgba(255, 255, 255, 0.18);
@@ -33,245 +35,15 @@ body {
   background-origin: center;
   transition: all linear 0.5;
 }
-.d {
-  background: #dceeff;
-  color: rgba(255, 255, 255, 0.48);
-  color: rgba(255, 255, 255, 0.72);
-  color: #10355d;
-  color: #55728e;
-  color: #3ba7f4;
-  color: #77d4ff;
-  border: #ffffffb8;
-  color: #49c878;
-}
-header {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  padding-inline: auto;
-  margin-block: 30px;
-  margin-top: 50px;
-}
-section.logo {
-  width: 12%;
-  > a {
-    width: 100%;
-    > img {
-      width: 100%;
-    }
-  }
-}
-section.search {
-  width: 50%;
-}
-section.search > div.box {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  border-radius: 30px;
-  width: 100%;
-  border-radius: 30px;
-  padding: 5px;
-}
-section.search > div.box > span {
-  color: #55728e;
-  font-size: large;
-  cursor: pointer;
-}
-section.search > div.box > input {
-  border: none;
-  background-color: transparent;
-  width: 90%;
-  font-size: larger;
-  padding: 10px;
-}
-section.search > div.box > input:focus {
-  border: none;
-  outline: none;
-}
-section.info {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 10px;
-}
-section.info > div.toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  cursor: pointer;
-  position: relative;
-  width: 40px;
-}
-section.info > div.toggle > span.light {
-  position: absolute;
-  z-index: 3;
-  transition: all linear 0.5s;
-}
-section.info > div.toggle > span.dark {
-  position: absolute;
-  z-index: 4;
-  color: white;
-  transition: all linear 0.5s;
-  scale: 0;
-}
-main {
-  width: 95%;
-  margin: auto;
-}
-div.city {
-  width: 100%;
-  margin: 10px auto;
-  padding: 30px;
-  border-radius: 20px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  flex-direction: column;
 
-  gap: 10px;
-  > h2 {
-    font-size: clamp(20px, 4vw, 35px);
-  }
-  > h1 {
-    font-size: clamp(20px, 5vw, 50px);
-  }
-  > h3 {
-    font-size: clamp(10px, 3vw, 20px);
-  }
-}
-div.city > span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  > div {
-    width: 5px;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background-color: #49c878;
-  }
-  background-color: rgba(255, 255, 255, 0.329);
-  padding: 5px 10px;
-  border-radius: 20px;
-}
-footer {
-  margin: 30px auto;
-  width: 95%;
 
-  align-items: center;
-  justify-content: center;
-  gap: 2%;
-}
-section.hum {
-  aspect-ratio: 1;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 10px;
-  border-radius: 20px;
-  padding: 10px 20px;
-}
-section.hum > div.drop {
-  width: 40%;
-  > img {
-    width: 100%;
-  }
-}
-section.hum > div.txt {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  flex-direction: column;
-  gap: 5px;
-  > p.title {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    white-space: nowrap;
-    font-size: clamp(15px, 3vw, 25px);
-    font-weight: 400;
-  }
-  > span {
-    font-size: clamp(20px, 3vw, 30px);
-    font-weight: 500;
-  }
-}
-section.wind {
-  flex: 1;
-  aspect-ratio: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  border-radius: 20px;
-  padding: 10px 20px;
-}
-section.wind > div.windspeed {
-  width: 40%;
-  > img {
-    width: 100%;
-  }
-}
-section.wind > div.txt {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  flex-direction: column;
-  > p.title {
-    font-size: clamp(15px, 3vw, 25px);
-    font-weight: 400;
-  }
-  > p.speed {
-    font-size: clamp(20px, 3vw, 30px);
-    font-weight: 500;
-    > span {
-      font-size: clamp(10px, 2vw, 20px);
-    }
-  }
-}
-section.week {
-  flex: 7;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  flex-direction: column;
-  padding: 10px 20px;
-  border-radius: 20px;
-  gap: 10px;
-}
-section.week > div.sevendays {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-section.week > div.sevendays > div.days {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  flex: 1;
-  > span {
-    font-size: medium;
-    font-weight: 400;
-  }
-  > p {
-    font-size: large;
-    font-weight: 400;
-  }
-}
+
 .loading {
   width: 30%;
   margin: auto;
   padding: 30px;
   aspect-ratio: 1;
-  display:none;
+  display: none;
   justify-content: center;
   align-items: center;
   flex-direction: column;
