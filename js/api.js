@@ -1,6 +1,11 @@
 let res;
 function api() {
   let search = document.querySelector("#search");
+  search.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+      btn.click();
+    }
+  });
   let btn = document.querySelector("#btn");
   let key = "fdae8c0ead838c43bc2099f6e232a3f3";
   let body = document.querySelector("main.body");
@@ -35,7 +40,6 @@ function api() {
 
       if (xhr.status === 200) {
         let res = JSON.parse(xhr.response);
-        console.log(res);
 
         let city = res.city.name;
         let country = res.city.country;

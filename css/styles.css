@@ -23,8 +23,7 @@ body {
   background-size: auto;
   background-repeat: no-repeat;
   color: #10355d !important;
-  background-origin: center;
-  transition: all linear 0.5;
+  transition: all linear 0.5s;
 }
 
 .night {
